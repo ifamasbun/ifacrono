@@ -1,0 +1,95 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "ifacrono" [level=1] [ref=e5]
+    - navigation [ref=e6]:
+      - button "Diagrama Gantt" [ref=e7] [cursor=pointer]
+      - button "Órdenes" [ref=e8] [cursor=pointer]
+      - button "Nueva OT" [active] [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e173]:
+      - heading "Nueva Orden de Trabajo" [level=2] [ref=e174]
+      - generic [ref=e175]:
+        - generic [ref=e176]:
+          - generic [ref=e177]: Código OT
+          - textbox "OT-IMP-2026-002" [ref=e178]
+        - generic [ref=e179]:
+          - generic [ref=e180]: Artículo
+          - combobox [ref=e181]:
+            - option "Sin artículo específico" [selected]
+            - option "CAJA-A — Caja Modelo A"
+            - option "CAJA-B — Caja Modelo B"
+        - generic [ref=e182]:
+          - generic [ref=e183]: Cantidad (unidades)
+          - spinbutton [ref=e184]: "1000"
+        - generic [ref=e185]:
+          - generic [ref=e186]: Prioridad (0–10)
+          - spinbutton [ref=e187]: "0"
+      - generic [ref=e188]:
+        - generic [ref=e189]:
+          - heading "Operaciones" [level=3] [ref=e190]
+          - button "+ Agregar operación" [ref=e191] [cursor=pointer]
+        - generic [ref=e193]:
+          - generic [ref=e195]: "#1 — Sin nombre"
+          - generic [ref=e196]:
+            - textbox "Nombre operación" [ref=e197]
+            - combobox [ref=e198]:
+              - option "OFFSET"
+              - option "BARNIZADO"
+              - option "TROQUELADO"
+              - option "PEGADO"
+              - option "GENERIC" [selected]
+          - generic [ref=e199]:
+            - generic [ref=e200]:
+              - generic [ref=e201]: Tipo de máquina
+              - combobox [ref=e202]:
+                - option "Seleccionar..." [selected]
+                - option "barniz"
+                - option "offset"
+                - option "pegadora"
+                - option "troqueladora"
+            - generic [ref=e203]:
+              - generic [ref=e204]: Unidad de producción
+              - combobox [ref=e205]:
+                - option "UNIDAD (base)" [selected]
+                - option "PLIEGO — Pliego"
+                - option "TIRAJE — Tiraje"
+                - option "UNIDAD — Unidad"
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - generic [ref=e208]: Tiempo std. (min/ud)
+              - spinbutton [ref=e209]: "1"
+            - generic [ref=e210]:
+              - generic [ref=e211]: Dependencia
+              - combobox [disabled] [ref=e212]:
+                - option "Secuencial (espera fin)" [selected]
+                - option "Flujo continuo (solapado)"
+            - generic [ref=e213]:
+              - generic [ref=e214]: Recurso exclusivo
+              - combobox [ref=e215]:
+                - option "Ninguno" [selected]
+                - option "TROQUEL-1"
+                - option "TROQUEL-10"
+                - option "TROQUEL-2"
+                - option "TROQUEL-3"
+                - option "TROQUEL-4"
+                - option "TROQUEL-5"
+                - option "TROQUEL-6"
+                - option "TROQUEL-7"
+                - option "TROQUEL-8"
+                - option "TROQUEL-9"
+          - generic [ref=e216]:
+            - generic [ref=e217]: Atributos de operación
+            - generic [ref=e218]:
+              - generic [ref=e219]:
+                - generic "Combinación de tintas usada en OFFSET. Determina si se requiere lavado de rodillos." [ref=e220]: Grupo de colores
+                - textbox "valor de colorGroup..." [ref=e221]
+              - generic [ref=e222]:
+                - generic "Acabado superficial (brillo, mate, etc.)." [ref=e223]: Terminación
+                - textbox "valor de finishing..." [ref=e224]
+              - generic [ref=e225]:
+                - generic "Tamaño de pliego o formato de trabajo." [ref=e226]: Formato
+                - textbox "valor de format..." [ref=e227]
+              - generic [ref=e228]:
+                - generic "Tipo de cartulina o material base." [ref=e229]: Sustrato
+                - textbox "valor de substrate..." [ref=e230]
+      - button "Crear Orden de Trabajo" [ref=e231] [cursor=pointer]

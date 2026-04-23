@@ -1,0 +1,17 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "ifacrono" [level=1] [ref=e5]
+    - navigation [ref=e6]:
+      - button "Diagrama Gantt" [ref=e7] [cursor=pointer]
+      - button "Órdenes" [active] [ref=e8] [cursor=pointer]
+      - button "Nueva OT" [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e232]:
+      - heading "Órdenes de Trabajo" [level=2] [ref=e233]
+      - generic [ref=e234]:
+        - generic [ref=e235]:
+          - generic [ref=e236]:
+            - generic [ref=e237]: OT-IMP-2026-001
+            - generic [ref=e238]: Programada
+          - paragraph [ref=e239]: Caja Modelo A · 5000 uds · 4 ops
+        - button "Ver Gantt" [ref=e241] [cursor=pointer]

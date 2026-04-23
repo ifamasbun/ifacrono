@@ -1,0 +1,111 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "ifacrono" [level=1] [ref=e5]
+    - navigation [ref=e6]:
+      - button "Diagrama Gantt" [ref=e7] [cursor=pointer]
+      - button "Órdenes" [ref=e8] [cursor=pointer]
+      - button "Nueva OT" [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - heading "Diagrama de Gantt — 23/04/2026 al 23/05/2026" [level=2] [ref=e14]
+          - generic [ref=e15]:
+            - generic [ref=e16]: Preparación
+            - generic [ref=e18]: Producción
+        - generic [ref=e20]:
+          - button "Hora" [ref=e21] [cursor=pointer]
+          - button "Día" [ref=e22] [cursor=pointer]
+          - button "Semana" [ref=e23] [cursor=pointer]
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e28]:
+            - generic [ref=e29]: Name
+            - generic [ref=e31]: From
+            - generic [ref=e33]: To
+          - generic [ref=e35]:
+            - generic [ref=e36]:
+              - generic "[PREP] Impresión Offset · MOZP" [ref=e37]:
+                - generic [ref=e40]: "[PREP] Impresión Offset · MOZP"
+              - generic [ref=e41]: jue, 23 de abril de 2026
+              - generic [ref=e42]: jue, 23 de abril de 2026
+            - generic [ref=e43]:
+              - generic "OT-IMP-2026-001 · Impresión Offset · MOZP" [ref=e44]:
+                - generic [ref=e47]: OT-IMP-2026-001 · Impresión Offset · MOZP
+              - generic [ref=e48]: jue, 23 de abril de 2026
+              - generic [ref=e49]: jue, 23 de abril de 2026
+            - generic [ref=e50]:
+              - generic "[PREP] Barnizado · Kord 2" [ref=e51]:
+                - generic [ref=e54]: "[PREP] Barnizado · Kord 2"
+              - generic [ref=e55]: jue, 23 de abril de 2026
+              - generic [ref=e56]: jue, 23 de abril de 2026
+            - generic [ref=e57]:
+              - generic "OT-IMP-2026-001 · Barnizado · Kord 2" [ref=e58]:
+                - generic [ref=e61]: OT-IMP-2026-001 · Barnizado · Kord 2
+              - generic [ref=e62]: jue, 23 de abril de 2026
+              - generic [ref=e63]: jue, 23 de abril de 2026
+            - generic [ref=e64]:
+              - generic "[PREP] Troquelado · Troqueladora 57" [ref=e65]:
+                - generic [ref=e68]: "[PREP] Troquelado · Troqueladora 57"
+              - generic [ref=e69]: jue, 23 de abril de 2026
+              - generic [ref=e70]: vie, 24 de abril de 2026
+            - generic [ref=e71]:
+              - generic "OT-IMP-2026-001 · Troquelado · Troqueladora 57" [ref=e72]:
+                - generic [ref=e75]: OT-IMP-2026-001 · Troquelado · Troqueladora 57
+              - generic [ref=e76]: vie, 24 de abril de 2026
+              - generic [ref=e77]: vie, 24 de abril de 2026
+            - generic [ref=e78]:
+              - generic "[PREP] Pegado · Gaotian" [ref=e79]:
+                - generic [ref=e82]: "[PREP] Pegado · Gaotian"
+              - generic [ref=e83]: vie, 24 de abril de 2026
+              - generic [ref=e84]: vie, 24 de abril de 2026
+            - generic [ref=e85]:
+              - generic "OT-IMP-2026-001 · Pegado · Gaotian" [ref=e86]:
+                - generic [ref=e89]: OT-IMP-2026-001 · Pegado · Gaotian
+              - generic [ref=e90]: vie, 24 de abril de 2026
+              - generic [ref=e91]: vie, 24 de abril de 2026
+        - generic [ref=e92]:
+          - img [ref=e93]:
+            - generic [ref=e94]:
+              - generic: Mié, 22
+              - generic: Jue, 23
+              - generic: Vie, 24
+              - generic: Sáb, 25
+              - generic: Dom, 26
+              - generic: Lun, 27
+              - generic: Mar, 28
+              - generic: Mié, 29
+              - generic: Jue, 30
+              - generic: Vie, 1
+              - generic: Sáb, 2
+              - generic: Dom, 3
+              - generic: Lun, 4
+              - generic: Mar, 5
+              - generic: Mié, 6
+              - generic: Jue, 7
+              - generic: Vie, 8
+              - generic: Sáb, 9
+              - generic: Dom, 10
+              - generic: Lun, 11
+              - generic: Mar, 12
+              - generic: Mié, 13
+              - generic [ref=e96]:
+                - generic: Abril
+          - img [ref=e98]:
+            - generic [ref=e137]:
+              - generic [ref=e138]:
+                - generic: "[PREP] Impresión Offset · MOZP"
+              - generic [ref=e142]:
+                - generic: OT-IMP-2026-001 · Impresión Offset · MOZP
+              - generic [ref=e146]:
+                - generic: "[PREP] Barnizado · Kord 2"
+              - generic [ref=e150]:
+                - generic: OT-IMP-2026-001 · Barnizado · Kord 2
+              - generic [ref=e154]:
+                - generic: "[PREP] Troquelado · Troqueladora 57"
+              - generic [ref=e158]:
+                - generic: OT-IMP-2026-001 · Troquelado · Troqueladora 57
+              - generic [ref=e162]:
+                - generic: "[PREP] Pegado · Gaotian"
+              - generic [ref=e166]:
+                - generic: OT-IMP-2026-001 · Pegado · Gaotian

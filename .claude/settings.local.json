@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono; npx prisma migrate dev --schema=prisma/schema.prisma --name init 2>&1)",
+      "PowerShell(docker compose exec *)",
+      "Bash(docker compose *)",
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono\\\\apps\\\\api; npx tsx src/server.ts)",
+      "PowerShell(pnpm install *)",
+      "Bash(curl -s http://localhost:3001/health)",
+      "Bash(curl -s \"http://localhost:3001/trpc/resources.listMachines\")",
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono\\\\apps\\\\api; npx tsx src/server.ts 2>&1)",
+      "Bash(curl -s http://localhost:3001/trpc/workOrders.list)",
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono\\\\apps\\\\api; npx tsc --noEmit 2>&1)",
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono; npx prisma migrate dev --schema=prisma/schema.prisma --name add_cancelled_to_schedule_entry_status)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell($env:PATH = \"C:\\\\Users\\\\MATHIASHA\\\\AppData\\\\Roaming\\\\npm;\" + $env:PATH; Set-Location D:\\\\ifacrono; npx prisma generate --schema=prisma/schema.prisma)",
+      "Bash(curl -s \"http://localhost:3001/trpc/workOrders.list\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'OTs: {len\\(d[\\\\\"result\\\\\"][\\\\\"data\\\\\"]\\)}'\\)\")",
+      "PowerShell(docker compose logs *)"
+    ]
+  }
+}

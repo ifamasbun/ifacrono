@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum WorkOrderStatus {
+  PENDING
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ScheduleEntryStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  BLOCKED
+  CANCELLED
+}
+
+enum UnitType {
+  PESO
+  VOLUMEN
+  DISCRETA
+  OTRA
+}
+
+enum ConversionOperation {
+  MULTIPLY
+  DIVIDE
+}
+
+enum ConversionScope {
+  GLOBAL
+  BY_CODE
+}
+
+// ─── Artículos ────────────────────────────────────────────────────────────────
+
+model Article {
+  id          String      @id @default(cuid())
+  code        String      @unique
+  name        String
+  description String?
+  workOrders  WorkOrder[]
+  createdAt   DateTime    @default(now())
+
+  @@index([code])
+}
+
+// ─── Unidades y Conversiones ──────────────────────────────────────────────────
+
+model Unit {
+  id              String           @id @default(cuid())
+  code            String           @unique
+  name            String
+  type            UnitType
+  conversionsFrom UnitConversion[] @relation("fromUnit")
+  conversionsTo   UnitConversion[] @relation("toUnit")
+  operations      Operation[]      @relation("productionUnit")
+}
+
+model UnitConversion {
+  id            String              @id @default(cuid())
+  fromUnitId    String
+  toUnitId      String
+  operation     ConversionOperation
+  scope         ConversionScope
+  referenceCode String?             // solo cuando scope = BY_CODE (ej: Article.code)
+  factor        Float
+  fromUnit      Unit                @relation("fromUnit", fields: [fromUnitId], references: [id])
+  toUnit        Unit                @relation("toUnit", fields: [toUnitId], references: [id])
+
+  @@index([fromUnitId, toUnitId, scope])
+  @@index([referenceCode])
+}
+
+// ─── Atributos de Operación ───────────────────────────────────────────────────
+// Pool genérico de características para condiciones de setup
+
+model OperationAttributeDef {
+  id          String @id @default(cuid())
+  key         String @unique  // "colorGroup", "substrate", "finishing", etc.
+  name        String          // nombre legible para UI
+  description String?
+
+  @@index([key])
+}
+
+model OperationAttributeValue {
+  id          String    @id @default(cuid())
+  operationId String
+  key         String    // debe existir en OperationAttributeDef.key
+  value       String
+  operation   Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  @@unique([operationId, key])
+  @@index([operationId])
+  @@index([key])
+}
+
+// ─── Perfiles de Setup de Máquina ─────────────────────────────────────────────
+// Definen el tiempo de preparación según la transición del trabajo anterior
+
+model MachineSetupProfile {
+  id                 String  @id @default(cuid())
+  machineType        String  // "offset", "barniz", "troqueladora", "pegadora"
+  name               String
+  conditionAttribute String? // campo de Operation a comparar: "colorGroup", "requiresResourceId"
+  conditionOperator  String? // "SAME" | "DIFFERENT" — null solo en regla default
+  setupMinutes       Float
+  priority           Int     @default(0) // mayor priority = se evalúa primero
+  isDefault          Boolean @default(false)
+
+  @@index([machineType, priority])
+}
+
+// ─── Work Order & Operations ──────────────────────────────────────────────────
+
+model WorkOrder {
+  id         String          @id @default(cuid())
+  code       String          @unique
+  articleId  String?
+  article    Article?        @relation(fields: [articleId], references: [id])
+  quantity   Int             // siempre en UNIDAD base del artículo
+  priority   Int             @default(0)
+  status     WorkOrderStatus @default(PENDING)
+  dueDate    DateTime?
+  notes      String?
+  operations Operation[]
+  entries    ScheduleEntry[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@index([articleId])
+}
+
+model Operation {
+  id                 String          @id @default(cuid())
+  sequence           Int
+  name               String
+  operationType      String                   @default("GENERIC") // "OFFSET"|"BARNIZADO"|"TROQUELADO"|"PEGADO"|"GENERIC"
+  machineType        String
+  stdTimePerUnit     Float                    // minutos por unidad de producción de esta etapa
+  productionUnitId   String?                  // unidad en que trabaja esta etapa (FK a Unit)
+  productionUnit     Unit?                    @relation("productionUnit", fields: [productionUnitId], references: [id])
+  dependencyType     String                   @default("FULL") // "FULL" | "CONTINUOUS_FLOW"
+  requiresResourceId String?                  // null si no necesita recurso físico exclusivo
+  workOrderId        String
+  workOrder          WorkOrder                @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  attributes         OperationAttributeValue[]
+  entries            ScheduleEntry[]
+
+  @@unique([workOrderId, sequence])
+  @@index([machineType])
+  @@index([operationType])
+}
+
+// ─── Machines ─────────────────────────────────────────────────────────────────
+
+model Machine {
+  id          String          @id @default(cuid())
+  code        String          @unique
+  name        String
+  type        String          // "offset", "barniz", "troqueladora", "pegadora"
+  speedFactor Float           @default(1.0)
+  isActive    Boolean         @default(true)
+  shiftId     String?
+  shift       Shift?          @relation(fields: [shiftId], references: [id])
+  entries     ScheduleEntry[]
+  createdAt   DateTime        @default(now())
+
+  @@index([type, isActive])
+}
+
+// ─── Physical Resources (troqueles, moldes, etc.) ─────────────────────────────
+
+model PhysicalResource {
+  id          String          @id @default(cuid())
+  code        String          @unique
+  name        String
+  type        String          // "troquel", "molde", "fixture"
+  description String?
+  isAvailable Boolean         @default(true)
+  entries     ScheduleEntry[]
+  createdAt   DateTime        @default(now())
+
+  @@index([type])
+}
+
+// ─── Schedule ─────────────────────────────────────────────────────────────────
+
+model ScheduleEntry {
+  id                 String              @id @default(cuid())
+  workOrderId        String
+  operationId        String
+  machineId          String
+  physicalResourceId String?
+  startAt            DateTime
+  endAt              DateTime
+  setupEndAt         DateTime?           // cuando termina el setup y arranca producción real
+  durationMinutes    Int                 // total incluyendo setup
+  setupMinutes       Int                 @default(0)
+  status             ScheduleEntryStatus @default(PLANNED)
+  workOrder          WorkOrder           @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  operation          Operation           @relation(fields: [operationId], references: [id])
+  machine            Machine             @relation(fields: [machineId], references: [id])
+  physicalResource   PhysicalResource?   @relation(fields: [physicalResourceId], references: [id])
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([machineId, startAt, endAt])
+  @@index([physicalResourceId, startAt, endAt])
+  @@index([workOrderId])
+  @@index([status])
+}
+
+// ─── Work Calendar ────────────────────────────────────────────────────────────
+
+model Shift {
+  id         String    @id @default(cuid())
+  name       String    @unique
+  startTime  String    // "06:00"
+  endTime    String    // "14:00" — si < startTime es turno nocturno (cruza medianoche)
+  days       Int[]     // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+  lunchStart String?   // "12:00" — null en turnos nocturnos
+  lunchEnd   String?   // "13:00"
+  machines   Machine[]
+}
+
+model Holiday {
+  id   String   @id @default(cuid())
+  date DateTime @unique
+  name String
+}

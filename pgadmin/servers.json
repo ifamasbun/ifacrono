@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "ifacrono (local)",
+      "Group": "Servers",
+      "Host": "ifacrono-postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ifacrono",
+      "Username": "ifacrono",
+      "SSLMode": "prefer",
+      "PassFile": "/pgpass"
+    }
+  }
+}

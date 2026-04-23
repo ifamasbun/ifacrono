@@ -1,0 +1,97 @@
+prisma:error
+Invalid `prisma.workOrder.create()` invocation in
+D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+  40
+  41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+  42   const { operations, ...woData } = input
+→ 43   return prisma.workOrder.create(
+Unique constraint failed on the fields: (`code`)
+[tRPC] workOrders.create: PrismaClientKnownRequestError:
+Invalid `prisma.workOrder.create()` invocation in
+D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+  40
+  41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+  42   const { operations, ...woData } = input
+→ 43   return prisma.workOrder.create(
+Unique constraint failed on the fields: (`code`)
+    at $n.handleRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:7315)
+    ... 8 lines matching cause stack trace ...
+    at async procedure (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:682:20) {
+  cause: PrismaClientKnownRequestError:
+  Invalid `prisma.workOrder.create()` invocation in
+  D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+    40
+    41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+    42   const { operations, ...woData } = input
+  → 43   return prisma.workOrder.create(
+  Unique constraint failed on the fields: (`code`)
+      at $n.handleRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:7315)
+      at $n.handleAndLogRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6623)
+      at $n.request (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6307)
+      at async l (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:130:9633)
+      at async resolveMiddleware (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:576:22)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async <anonymous> (D:\ifacrono\apps\api\src\presentation\trpc.ts:14:12)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async procedure (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:682:20) {
+    code: 'P2002',
+    clientVersion: '5.22.0',
+    meta: { modelName: 'WorkOrder', target: [Array] }
+  },
+  code: 'INTERNAL_SERVER_ERROR',
+  name: 'TRPCError'
+}
+prisma:query BEGIN
+prisma:query INSERT INTO "public"."WorkOrder" ("id","code","product","quantity","priority","status","dueDate","notes","createdAt","updatedAt") VALUES ($1,$2,$3,$4,$5,CAST($6::text AS "public"."WorkOrderStatus"),$7,$8,$9,$10) RETURNING "public"."WorkOrder"."id"
+prisma:query ROLLBACK
+prisma:error
+Invalid `prisma.workOrder.create()` invocation in
+D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+  40
+  41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+  42   const { operations, ...woData } = input
+→ 43   return prisma.workOrder.create(
+Unique constraint failed on the fields: (`code`)
+[tRPC] workOrders.create: PrismaClientKnownRequestError:
+Invalid `prisma.workOrder.create()` invocation in
+D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+  40
+  41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+  42   const { operations, ...woData } = input
+→ 43   return prisma.workOrder.create(
+Unique constraint failed on the fields: (`code`)
+    at $n.handleRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:7315)
+    ... 8 lines matching cause stack trace ...
+    at async procedure (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:682:20) {
+  cause: PrismaClientKnownRequestError:
+  Invalid `prisma.workOrder.create()` invocation in
+  D:\ifacrono\apps\api\src\presentation\routers\work-orders.router.ts:43:29
+
+    40
+    41 create: publicProcedure.input(CreateWorkOrderSchema).mutation(async ({ input }) => {
+    42   const { operations, ...woData } = input
+  → 43   return prisma.workOrder.create(
+  Unique constraint failed on the fields: (`code`)
+      at $n.handleRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:7315)
+      at $n.handleAndLogRequestError (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6623)
+      at $n.request (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:121:6307)
+      at async l (D:\ifacrono\node_modules\.pnpm\@prisma+client@5.22.0_prisma@5.22.0\node_modules\@prisma\client\runtime\library.js:130:9633)
+      at async resolveMiddleware (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:576:22)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async <anonymous> (D:\ifacrono\apps\api\src\presentation\trpc.ts:14:12)
+      at async callRecursive (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:642:20)
+      at async procedure (D:\ifacrono\node_modules\.pnpm\@trpc+server@11.16.0_typescript@5.9.3\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:682:20) {
+    code: 'P2002',
+    clientVersion: '5.22.0',
+    meta: { modelName: 'WorkOrder', target: [Array] }
+  },
+  code: 'INTERNAL_SERVER_ERROR',
+  name: 'TRPCError'
+}
